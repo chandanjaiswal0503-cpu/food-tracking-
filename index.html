@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Waste Tracker | Reduce. Save. Sustain.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Decorative Background -->
+<div class="bg-pattern"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="logo">
+            <span class="logo-icon">🍽️</span>
+            <span class="logo-text">Food Waste Tracker</span>
+        </div>
+        <div class="nav-badge">
+            <span class="badge-dot"></span>
+            5 Year Analysis
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- HEADER HERO -->
+    <header class="hero">
+        <div class="hero-visual">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <h1 class="hero-title">Track Your Food Waste</h1>
+        <p class="hero-subtitle">Reduce waste · Save money · Help the environment</p>
+        <div class="hero-stats">
+            <div class="stat-pill">
+                <span class="stat-icon">🌱</span>
+                <span>Eco-Friendly</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">💰</span>
+                <span>Save Money</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">📊</span>
+                <span>Smart Analytics</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- YEAR SELECTION -->
+    <section class="year-section card-elevated">
+        <div class="section-header">
+            <div class="section-icon year-icon">
+                <span>📅</span>
+            </div>
+            <h2>Select Year</h2>
+            <p class="section-desc">View waste analytics by year</p>
+        </div>
+        <div class="year-box">
+            <button class="year-btn" data-year="2021" onclick="showYear(2021)">2021</button>
+            <button class="year-btn" data-year="2022" onclick="showYear(2022)">2022</button>
+            <button class="year-btn" data-year="2023" onclick="showYear(2023)">2023</button>
+            <button class="year-btn" data-year="2024" onclick="showYear(2024)">2024</button>
+            <button class="year-btn" data-year="2025" onclick="showYear(2025)">2025</button>
+        </div>
+    </section>
+
+    <!-- REPORT / CHART -->
+    <section class="report card-elevated">
+        <div class="section-header">
+            <div class="section-icon chart-icon">
+                <span>📊</span>
+            </div>
+            <h2 id="yearTitle">Select a Year</h2>
+            <p id="totalWaste" class="total-waste-display">No year selected — choose a year above to view report</p>
+        </div>
+        <div class="chart-wrapper">
+            <canvas id="wasteChart"></canvas>
+        </div>
+        <div class="chart-legend" id="chartLegend"></div>
+    </section>
+
+    <!-- GRID: ADD FOOD + RECIPES -->
+    <div class="grid">
+
+        <!-- ADD FOOD -->
+        <section class="section card-elevated add-food-section">
+            <div class="section-header">
+                <div class="section-icon add-icon">
+                    <span>➕</span>
+                </div>
+                <h2>Add Food Item</h2>
+                <p class="section-desc">Track items before they expire</p>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="foodCategory" class="input">
+                    <option value="">Select Category</option>
+                    <option>Vegetables</option>
+                    <option>Fruits</option>
+                    <option>Dairy</option>
+                    <option>Grains</option>
+                    <option>Meat</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Food Name</label>
+                <input id="foodName" class="input" placeholder="e.g. Tomato, Milk, Bread">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input id="expiryDate" type="date" class="input">
+                </div>
+                <div class="form-group">
+                    <label>Quantity (kg)</label>
+                    <input id="quantity" type="number" step="0.1" value="0.5" min="0.1" class="input">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="addFood()">
+                    <span class="btn-icon">✓</span> Add Item
+                </button>
+                <button class="btn btn-secondary" onclick="clearForm()">
+                    <span class="btn-icon">↺</span> Clear
+                </button>
+            </div>
+
+            <div class="quick-add">
+                <label>Quick Add</label>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="quickAddFood('Tomato')">🍅 Tomato</button>
+                    <button class="quick-btn" onclick="quickAddFood('Apple')">🍎 Apple</button>
+                    <button class="quick-btn" onclick="quickAddFood('Bread')">🍞 Bread</button>
+                    <button class="quick-btn" onclick="quickAddFood('Milk')">🥛 Milk</button>
+                    <button class="quick-btn" onclick="quickAddFood('Rice')">🍚 Rice</button>
+                </div>
+            </div>
+
+            <div class="food-list-section">
+                <h3 class="list-header">
+                    <span>Your Items</span>
+                    <span class="item-count-badge" id="itemCount">0</span>
+                </h3>
+                <ul id="foodList" class="food-list"></ul>
+            </div>
+        </section>
+
+        <!-- RECIPES -->
+        <section class="section card-elevated recipes-section">
+            <div class="section-header">
+                <div class="section-icon recipe-icon">
+                    <span>🍳</span>
+                </div>
+                <h2>Recipe Suggestions</h2>
+                <p class="section-desc">Make the most of your ingredients</p>
+            </div>
+
+            <div class="form-group">
+                <label>Filter by Time</label>
+                <select id="recipeType" class="input" onchange="filterRecipes()">
+                    <option value="">All Recipes</option>
+                    <option value="quick">Quick (&lt;15 min)</option>
+                    <option value="medium">Medium (15-30 min)</option>
+                    <option value="long">Long (&gt;30 min)</option>
+                </select>
+            </div>
+
+            <div id="recipes" class="recipes-container">
+                <div class="recipes-empty">
+                    <div class="empty-icon">🥗</div>
+                    <p>Add food items to get personalized recipe suggestions</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- TIPS -->
+    <section class="section card-elevated tips-section">
+        <div class="section-header">
+            <div class="section-icon tips-icon">
+                <span>💡</span>
+            </div>
+            <h2>Waste Reduction Tips</h2>
+            <p class="section-desc">Click each tip to expand</p>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card" onclick="toggleTip(this)">
+                <div class="tip-visual tip-1"></div>
+                <h3>Plan Meals</h3>
+                <p class="short">Plan before shopping</p>
+                <div class="full">Meal planning avoids unnecessary purchases and reduces impulse buying. Create a weekly menu and stick to your list!</div>
+                <span class="tip-arrow">›</span>
+            </div>
+
+            <div class="tip-card" onclick="toggleTip(this)">
+                <div class="tip-visual tip-2"></div>
+                <h3>Store Properly</h3>
+                <p class="short">Correct storage</p>
+                <div class="full">Proper storage increases shelf life significantly. Use airtight containers, keep produce in the right drawers, and freeze leftovers.</div>
+                <span class="tip-arrow">›</span>
+            </div>
+
+            <div class="tip-card" onclick="toggleTip(this)">
+                <div class="tip-visual tip-3"></div>
+                <h3>Use Leftovers</h3>
+                <p class="short">Reuse food</p>
+                <div class="full">Leftovers can be used creatively. Turn rice into fried rice, veggies into soup, and stale bread into croutons or bread pudding!</div>
+                <span class="tip-arrow">›</span>
+            </div>
+
+            <div class="tip-card" onclick="toggleTip(this)">
+                <div class="tip-visual tip-4"></div>
+                <h3>Compost</h3>
+                <p class="short">Recycle scraps</p>
+                <div class="full">Composting reduces landfill waste and creates nutrient-rich soil for your garden. Fruit peels, vegetable scraps, and coffee grounds work great!</div>
+                <span class="tip-arrow">›</span>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
